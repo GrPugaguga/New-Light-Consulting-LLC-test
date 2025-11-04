@@ -2,11 +2,15 @@
   "name": "bunelysiajs",
   "module": "index.ts",
   "type": "module",
+  "scripts": {
+    "format": "prettier --write ."
+  },
   "private": true,
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^24.10.0",
-    "drizzle-kit": "^0.31.6"
+    "drizzle-kit": "^0.31.6",
+    "prettier": "^3.6.2"
   },
   "peerDependencies": {
     "typescript": "^5.9.3"
