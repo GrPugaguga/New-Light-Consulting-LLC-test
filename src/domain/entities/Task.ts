@@ -206,6 +206,25 @@ export class Task {
     );
   }
 
+  updateStatus(newStatus: TaskStatus): void {
+     if (this._status.equals(newStatus)){
+      return
+     }
+     switch (newStatus.toString()) {
+      case 'completed':
+        this.complete();
+        break;
+      case 'pending':
+        this.reopen();
+        break;
+      default:
+        throw new InvalidStatusTransitionError(
+          this._status.toString(),
+          newStatus.toString(),
+        );
+     }
+  }
+
   isDueSoon(hoursThreshold: number): boolean {
     if (!this._dueDate || this._status.isCompleted()) {
       return false;

@@ -38,11 +38,7 @@ export class UpdateTaskUseCase {
 
     // Обновление статуса
     if (domainData.status) {
-      if (domainData.status.isCompleted() && task.status.isPending()) {
-        task.complete();
-      } else if (domainData.status.isPending() && task.status.isCompleted()) {
-        task.reopen();
-      }
+      task.updateStatus(domainData.status);
     }
 
     // Обновление остальных полей
