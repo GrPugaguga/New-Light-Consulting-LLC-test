@@ -1,5 +1,7 @@
 // src/domain/value-objects/TaskStatus.ts
 
+import { InvalidStatusValueError } from '../errors/TaskErrors';
+
 export class TaskStatus {
   private static readonly VALID_STATUSES = ['pending', 'completed'] as const;
   private readonly value: (typeof TaskStatus.VALID_STATUSES)[number];
@@ -18,9 +20,7 @@ export class TaskStatus {
 
   static fromString(value: string): TaskStatus {
     if (!TaskStatus.VALID_STATUSES.includes(value as any)) {
-      throw new Error(
-        `Invalid task status: ${value}. Must be one of: ${TaskStatus.VALID_STATUSES.join(', ')}`,
-      );
+      throw new InvalidStatusValueError(value, TaskStatus.VALID_STATUSES);
     }
     return new TaskStatus(value as (typeof TaskStatus.VALID_STATUSES)[number]);
   }

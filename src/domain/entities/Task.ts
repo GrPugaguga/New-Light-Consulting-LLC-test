@@ -28,8 +28,8 @@ export class Task {
   private _updatedAt: Date;
   private _domainEvents: DomainEvent[] = [];
 
-  private static readonly TITLE_MAX_LENGTH = 255;
-  private static readonly DESCRIPTION_MAX_LENGTH = 1000;
+  public static readonly TITLE_MAX_LENGTH = 255;
+  public static readonly DESCRIPTION_MAX_LENGTH = 1000;
 
   private constructor(
     id: TaskId,
@@ -185,7 +185,10 @@ export class Task {
     }
 
     if (data.description !== undefined) {
-      if (data.description !== null && data.description.length > Task.DESCRIPTION_MAX_LENGTH) {
+      if (
+        data.description !== null &&
+        data.description.length > Task.DESCRIPTION_MAX_LENGTH
+      ) {
         throw new TaskValidationError(
           `Task description cannot exceed ${Task.DESCRIPTION_MAX_LENGTH} characters`,
         );
@@ -198,7 +201,9 @@ export class Task {
     }
 
     this._updatedAt = new Date();
-    this.addDomainEvent(new TaskUpdatedEvent(this._id, this._title ,this._dueDate));
+    this.addDomainEvent(
+      new TaskUpdatedEvent(this._id, this._title, this._dueDate),
+    );
   }
 
   isDueSoon(hoursThreshold: number): boolean {

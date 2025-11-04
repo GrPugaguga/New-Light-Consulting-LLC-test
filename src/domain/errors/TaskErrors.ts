@@ -45,13 +45,21 @@ export class TaskAlreadyPendingError extends TaskBusinessRuleError {
 }
 
 export class CompletedTaskCannotBeModifiedError extends TaskBusinessRuleError {
-    constructor() {
-        super('Completed task cannot be modified');
-    }
+  constructor() {
+    super('Completed task cannot be modified');
+  }
 }
 
 export class InvalidStatusTransitionError extends TaskBusinessRuleError {
-    constructor(from: string, to: string) {
-        super(`Cannot transition from status "${from}" to "${to}"`);
-    }
+  constructor(from: string, to: string) {
+    super(`Cannot transition from status "${from}" to "${to}"`);
+  }
+}
+
+export class InvalidStatusValueError extends TaskValidationError {
+  constructor(value: string, allowed: readonly string[]) {
+    super(
+      `Invalid task status: "${value}". Allowed values: ${allowed.join(', ')}`,
+    );
+  }
 }
