@@ -1,0 +1,21 @@
+{
+  "name": "bunelysiajs",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^24.10.0",
+    "drizzle-kit": "^0.31.6"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.41",
+    "drizzle-orm": "^0.44.7",
+    "elysia": "^1.4.15",
+    "ioredis": "^5.8.2",
+    "postgres": "^3.4.7"
+  }
+}
