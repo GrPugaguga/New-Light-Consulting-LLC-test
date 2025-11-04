@@ -31,6 +31,7 @@ export class TaskCompletedEvent extends DomainEvent {
 export class TaskUpdatedEvent extends DomainEvent {
   constructor(
     readonly taskId: TaskId,
+    readonly title: string,
     readonly dueDate: DueDate | null,
   ) {
     super();

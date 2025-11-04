@@ -1,3 +1,5 @@
+// src/domain/value-objects/TaskStatus.ts
+
 export class TaskStatus {
   private static readonly VALID_STATUSES = ['pending', 'completed'] as const;
   private readonly value: (typeof TaskStatus.VALID_STATUSES)[number];

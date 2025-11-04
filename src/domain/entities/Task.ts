@@ -9,6 +9,7 @@ import {
   TaskAlreadyPendingError,
   CompletedTaskCannotBeModifiedError,
   InvalidStatusTransitionError,
+  TaskValidationError,
 } from '../errors/TaskErrors';
 import type { DomainEvent } from '../events/DomainEvent';
 import {
@@ -26,6 +27,9 @@ export class Task {
   private _createdAt: Date;
   private _updatedAt: Date;
   private _domainEvents: DomainEvent[] = [];
+
+  private static readonly TITLE_MAX_LENGTH = 255;
+  private static readonly DESCRIPTION_MAX_LENGTH = 1000;
 
   private constructor(
     id: TaskId,
@@ -127,6 +131,9 @@ export class Task {
 
   // Доменные методы
   complete(): void {
+    if (this._status.isCompleted()) {
+      throw new TaskAlreadyCompletedError();
+    }
     const newStatus = TaskStatus.completed();
     if (!this._status.canTransitionTo(newStatus)) {
       throw new InvalidStatusTransitionError(
@@ -141,6 +148,9 @@ export class Task {
   }
 
   reopen(): void {
+    if (this._status.isPending()) {
+      throw new TaskAlreadyPendingError();
+    }
     const newStatus = TaskStatus.pending();
     if (!this._status.canTransitionTo(newStatus)) {
       throw new InvalidStatusTransitionError(
@@ -166,10 +176,20 @@ export class Task {
       if (!data.title || data.title.trim() === '') {
         throw new EmptyTaskTitleError();
       }
+      if (data.title.length > Task.TITLE_MAX_LENGTH) {
+        throw new TaskValidationError(
+          `Task title cannot exceed ${Task.TITLE_MAX_LENGTH} characters`,
+        );
+      }
       this._title = data.title.trim();
     }
 
     if (data.description !== undefined) {
+      if (data.description !== null && data.description.length > Task.DESCRIPTION_MAX_LENGTH) {
+        throw new TaskValidationError(
+          `Task description cannot exceed ${Task.DESCRIPTION_MAX_LENGTH} characters`,
+        );
+      }
       this._description = data.description;
     }
 
@@ -178,7 +198,7 @@ export class Task {
     }
 
     this._updatedAt = new Date();
-    this.addDomainEvent(new TaskUpdatedEvent(this._id, this._dueDate));
+    this.addDomainEvent(new TaskUpdatedEvent(this._id, this._title ,this._dueDate));
   }
 
   isDueSoon(hoursThreshold: number): boolean {
