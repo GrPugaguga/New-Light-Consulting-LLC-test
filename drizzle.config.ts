@@ -1,11 +1,12 @@
 import type { Config } from 'drizzle-kit';
-import { config } from './src/config';
 
 export default {
   dialect: 'postgresql',
   schema: './src/infrastructure/database/schema.ts',
   out: './drizzle',
   dbCredentials: {
-    url: config.DATABASE_URL,
+    url:
+      process.env.DATABASE_URL ||
+      'postgresql://taskuser:taskpass@localhost:5432/taskdb',
   },
 } as Config;

@@ -36,12 +36,7 @@ export class UpdateTaskUseCase {
     // 4. Преобразование и применение изменений
     const domainData = TaskMapper.toDomainFromUpdate(dto);
 
-    // Обновление статуса
-    if (domainData.status) {
-      task.updateStatus(domainData.status);
-    }
-
-    // Обновление остальных полей
+    // Обновление полей
     const updateFields: {
       title?: string;
       description?: string | null;
@@ -56,6 +51,11 @@ export class UpdateTaskUseCase {
 
     if (Object.keys(updateFields).length > 0) {
       task.updateDetails(updateFields);
+    }
+
+    // Обновление статуса
+    if (domainData.status) {
+      task.updateStatus(domainData.status);
     }
 
     // 5. Сохранение

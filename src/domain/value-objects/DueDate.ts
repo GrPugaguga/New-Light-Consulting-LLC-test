@@ -40,6 +40,10 @@ export class DueDate {
     return this.value.toISOString();
   }
 
+  toJSON(): string {
+    return this.value.toISOString();
+  }
+
   equals(other: DueDate): boolean {
     return this.value.getTime() === other.value.getTime();
   }

@@ -3,7 +3,7 @@ version: '3.9'
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: task_db
+    container_name: task_postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: taskuser
@@ -13,6 +13,8 @@ services:
       - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - task_network
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U taskuser -d taskdb']
       interval: 10s
@@ -27,6 +29,8 @@ services:
       - '6379:6379'
     volumes:
       - redis_data:/data
+    networks:
+      - task_network
     command: redis-server --appendonly yes
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
@@ -38,6 +42,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: development
     container_name: task_app
     restart: unless-stopped
     ports:
@@ -48,6 +53,7 @@ services:
       DATABASE_URL: postgresql://taskuser:taskpass@postgres:5432/taskdb
       REDIS_HOST: redis
       REDIS_PORT: 6379
+      NOTIFICATION_THRESHOLD_HOURS: 24
     depends_on:
       postgres:
         condition: service_healthy
@@ -56,4 +62,31 @@ services:
     volumes:
       - ./src:/app/src
       - ./logs:/app/logs
+    networks:
+      - task_network
     command: bun run dev
+
+  event-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: task_event_worker
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://taskuser:taskpass@postgres:5432/taskdb
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      NOTIFICATION_THRESHOLD_HOURS: 24
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./logs:/app/logs
+    networks:
+      - task_network
+    command: bun run worker:events

@@ -207,10 +207,7 @@ export class Task {
   }
 
   updateStatus(newStatus: TaskStatus): void {
-     if (this._status.equals(newStatus)){
-      return
-     }
-     switch (newStatus.toString()) {
+    switch (newStatus.toString()) {
       case 'completed':
         this.complete();
         break;
@@ -222,7 +219,7 @@ export class Task {
           this._status.toString(),
           newStatus.toString(),
         );
-     }
+    }
   }
 
   isDueSoon(hoursThreshold: number): boolean {

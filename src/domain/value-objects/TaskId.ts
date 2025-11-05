@@ -40,6 +40,10 @@ export class TaskId {
     return this.value;
   }
 
+  toJSON(): string {
+    return this.value;
+  }
+
   equals(other: TaskId): boolean {
     return this.value === other.value;
   }
