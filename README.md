@@ -1,5 +1,7 @@
 Выполненное тестовое задание https://docs.google.com/document/d/1qMzw95ey2UlRIYg_tqQ58cZSC4-HGNABqgwhidjDGi8/edit?tab=t.0
+
 Затраченное время 6-7 часов 
+
 Стек Bun, Elysia.js, PostgreSQL, Drizzle ORM, Redis, Docker.
 
 src/domain (Domain Layer)
